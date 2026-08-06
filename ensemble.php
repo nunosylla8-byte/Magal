@@ -1,4 +1,5 @@
 <?php
+session_start();
 $categories=[
     ["id"=>1,"Libelle"=>"maison"],
     ["id"=>2,"Libelle"=>"Imeuble"],
@@ -22,7 +23,7 @@ $livres=[
 
 ];
 
-$Auteurs=[
+$auteurs=[
     ["id"=>1,"Nom"=>"Sylla","Prenom"=>"Mohamed","email"=>"nunosylla8@gmail.com","Tel"=>788710497,"Photo"=>" 3168544e9673094ad9e227505cf83210.jpg"],
     ["id"=>1,"Nom"=>"Ndao","Prenom"=>"Barham","email"=>"nunoNdao8@gmail.com","Tel"=>788710497,"Photo"=>1 ],
     ["id"=>1,"Nom"=>"Sall","Prenom"=>"Yaya","email"=>"nunoSall8@gmail.com","Tel"=>788710497,"Photo"=>1 ],
@@ -34,4 +35,14 @@ $Auteurs=[
 
 
 ];
+
+if (!isset($_SESSION["categories"])) {
+    $_SESSION["categories"]=$categories;
+}
+if (!isset($_SESSION["auteurs"])) {
+    $_SESSION["auteurs"]=$auteurs;
+}
+if (!isset($_SESSION["livres"])) {
+    $_SESSION["livres"]=$livres;
+}
 ?>

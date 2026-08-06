@@ -1,64 +1,73 @@
 <?php 
 require_once 'ensemble.php';
-?>
-<?php 
-require_once 'menu.php';
+if (isset ($_POST['ajout_auteur'])) {
+    $Newauteur=[
+      "id"=>count($_SESSION["auteurs"])+1,
+      "Nom"=>$_POST['nom'],
+    "Prenom"=>$_POST['prenom'],
+      "Email"=>$_POST['email'],
+      "Tel"=>$_POST['tel']
+    ];
+    $_SESSION["auteurs"][]=$Newauteur;
+}
+;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste des produits</title>
-            <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Liste des Auteurs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+<body class="bg-gray-100 pb-10">
 
-    <!-- Inclusion du menu tout en haut -->
     <?php require_once 'menu.php'; ?>
-    <!-- Le tableau commence ICI -->
-    <!-- <table class="w-[80%]  mx-auto  mt-10 font-sans  border-collapse border border-gray-300  shadow-sm  rounded-lg overflow-hidden">
-        <thead class="bg-gray-100 text-gray-700">
-            <tr >
-                <th class="  border border-gray-400 p-3  text-left  font-bold  text-sm " >ID</th>
-                <th class="  border border-gray-400 p-3 text-left  font-bold  text-sm ">Nom</th>
-                <th class="  border border-gray-400 p-3 text-left  font-bold  text-sm " >Prenom</th>
-                <th class="  border border-gray-400 p-3  text-left  font-bold  text-sm " >Email</th>
-                <th class="  border border-gray-400 p-3  text-left  font-bold  text-sm ">Tel</th>
-                 <th class="  border border-gray-400 p-3  text-left  font-bold  text-sm ">Photo</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($Auteurs as $Auteur): ?>
-            <tr">
-                <td class="  border border-gray-400 p-3  text-gray-700  text-sm "><?=$Auteur['id'] ?></td>
-                <td class="  border border-gray-400 p-3  text-gray-700  text-sm "><?=$Auteur['Nom'] ?></td>
-                <td class="  border border-gray-400 p-3  text-gray-700  text-sm "><?=$Auteur['prenom'] ?></td>
-                <td class="  border border-gray-400 p-3  text-gray-700  text-sm "><?=$Auteur['Email'] ?></td>
-                 <td class="  border border-gray-400 p-3  text-gray-700  text-sm "><?=$Auteur['Tel'] ?></td>
-                <td class="  border border-gray-400 p-3  text-gray-700  text-sm "><?=$Auteur['Photo'] ?></td>
 
-            </tr>   
-            <?php endforeach; ?>
-        </tbody>
-        
-    </table> -->
-    <div class=" w-[90%] h-full gap-10 border border-gray-400 mx-auto mt-10 shadow-xl rounded-xl bg-white grid grid-cols-3 justify-items-center">
-        <?php foreach ($Auteurs as $Auteur ) :?>
-        <div class="w-80 h-100 shadow-xl rounded-xl bg-white  border border-gray-400 mt-10">
-         <div class="w-70 h-50  mx-auto mt-3 rounded-xl bg-white  border border-gray-400 bg-cover bg-center relative overflow-hidden "style="background-image: url('3168544e9673094ad9e227505cf83210.jpg');">
-        
-         </div>
-         <h2 class=" ml-7 text-lg font-bold">id:<?=$Auteur['id'] ?></h2>
-         <p class=" ml-7 text-lg font-bold"> Nom:<?=$Auteur['Nom'] ?></p>
-         <p class=" ml-7 text-lg font-bold"> Prenom:<?=$Auteur['Prenom'] ?></p>
-         <p class=" ml-7 text-lg font-bold"> Email:<?=$Auteur['email'] ?></p>
-         <p class=" ml-7 text-lg font-bold"> Num:<?=$Auteur['Tel'] ?></p>
-
+    <main class="w-[90%] mx-auto mt-10">
+        <!-- En-tête avec titre et bouton correctement titrés -->
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-2xl font-bold text-gray-800">Liste des Auteurs</h1>
+            
+            <!-- Lien vers le formulaire d'ajout d'auteur -->
+            <a href="formulaireauteur.php" class="bg-blue-500 hover:bg-blue-600 text-white font-medium px-5 py-2.5 rounded-lg flex items-center justify-center transition shadow-md">
+                + Ajouter un auteur
+            </a>
         </div>
-            <?php endforeach; ?>
 
-    </div>
+        <!-- Grille des auteurs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+            <?php foreach ($_SESSION["auteurs"] as $Auteur): ?>
+                <div class="w-full max-w-sm bg-white rounded-xl border border-gray-300 shadow-md hover:shadow-xl transition-shadow duration-300 p-5 flex flex-col justify-between">
+                    
+                    <div class="w-full h-48 rounded-lg border border-gray-200 bg-cover bg-center mb-4 overflow-hidden" 
+                         style="background-image: url('3168544e9673094ad9e227505cf83210.jpg');">
+                    </div>
+
+                    <div class="space-y-2 text-gray-700">
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+                                ID #<?= htmlspecialchars($Auteur['id']) ?>
+                            </span>
+                        </div>
+
+                        <p class="text-lg font-bold text-gray-900">
+                            <?= htmlspecialchars($Auteur['Nom']) ?> <?= htmlspecialchars($Auteur['Prenom']) ?>
+                        </p>
+
+                        <p class="text-sm font-medium text-gray-600 truncate">
+                            <span class="font-semibold text-gray-800">Email :</span> <?= htmlspecialchars($Auteur['email']) ?>
+                        </p>
+
+                        <p class="text-sm font-medium text-gray-600">
+                            <span class="font-semibold text-gray-800">Tél :</span> <?= htmlspecialchars($Auteur['Tel']) ?>
+                        </p>
+                    </div>
+
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </main>
 
 </body>
 </html>
